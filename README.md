@@ -1,6 +1,6 @@
-# משחקים שלומדים מהם
+# מרכז הלמידה של מאיה
 
-[לעמוד המשחקים ב־GitHub Pages](https://gilweiss83-crypto.github.io/english-word-journey/games/)
+[לעמוד המשחקים ב־GitHub Pages](https://gilweiss83-crypto.github.io/english-word-journey/)
 
 | נושא | משחק | קוד |
 | --- | --- | --- |
@@ -8,7 +8,7 @@
 | מדעים | משימת האנרגיה | [games/science/energy-quest](games/science/energy-quest/) |
 | גיאוגרפיה | חוקרים את ישראל | [games/geography/israel](games/geography/israel/) |
 
-עמוד הכניסה נמצא ב־`games/index.html`. משחק חדש מוסיפים תחת `games/<subject>/<game>/`, ומוסיפים אליו קישור בעמוד הכניסה. קישורי השיתוף הישנים נשארים פעילים ומפנים למשחק המתאים; קבצי מדיה ישנים נשארים זמינים בקישורים הקודמים.
+עמוד הכניסה נמצא ב־`index.html`. הכתובת הקודמת של העמוד (`games/`) מפנה לכאן. משחק חדש מוסיפים תחת `games/<subject>/<game>/`, ומוסיפים קובייה בתבנית של `ul.grid`; הרשת מסתדרת אוטומטית לפי רוחב המסך. קישורי האנרגיה והגיאוגרפיה הישנים ממשיכים להפנות למשחקים. הקישור הישיר לאנגלית נמצא תחת `games/english/word-journey/`.
 
 ---
 
