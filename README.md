@@ -1,10 +1,24 @@
+# משחקים שלומדים מהם
+
+[לעמוד המשחקים ב־GitHub Pages](https://gilweiss83-crypto.github.io/english-word-journey/games/)
+
+| נושא | משחק | קוד |
+| --- | --- | --- |
+| אנגלית | מסע המילים | [games/english/word-journey](games/english/word-journey/) |
+| מדעים | משימת האנרגיה | [games/science/energy-quest](games/science/energy-quest/) |
+| גיאוגרפיה | חוקרים את ישראל | [games/geography/israel](games/geography/israel/) |
+
+עמוד הכניסה נמצא ב־`games/index.html`. משחק חדש מוסיפים תחת `games/<subject>/<game>/`, ומוסיפים אליו קישור בעמוד הכניסה. קישורי השיתוף הישנים נשארים פעילים ומפנים למשחק המתאים; קבצי מדיה ישנים נשארים זמינים בקישורים הקודמים.
+
+---
+
 # מסע המילים — משחק אנגלית לכיתה ו׳
 
 משחק דפדפן עצמאי לתרגול אוצר המילים של Unit Check, Parts 1–5.
 
 ## הפעלה
 
-פותחים את `index.html` בדפדפן. אין צורך בהתקנה או בשרת.
+פותחים את `games/english/word-journey/index.html` בדפדפן. אין צורך בהתקנה או בשרת.
 
 ## מה יש במשחק
 
