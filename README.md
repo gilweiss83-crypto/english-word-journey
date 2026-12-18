@@ -7,6 +7,7 @@
 | אנגלית | מסע המילים | [games/english/word-journey](games/english/word-journey/) |
 | מדעים | משימת האנרגיה | [games/science/energy-quest](games/science/energy-quest/) |
 | גיאוגרפיה | חוקרים את ישראל | [games/geography/israel](games/geography/israel/) |
+| היסטוריה וטבע | [סודות מבצר נמרוד](https://gilweiss83-crypto.github.io/english-word-journey/games/history/nimrod/) | [games/history/nimrod](games/history/nimrod/) |
 
 עמוד הכניסה נמצא ב־`index.html`. הכתובת הקודמת של העמוד (`games/`) מפנה לכאן. משחק חדש מוסיפים תחת `games/<subject>/<game>/`, ומוסיפים קובייה בתבנית של `ul.grid`; הרשת מסתדרת אוטומטית לפי רוחב המסך. קישורי האנרגיה והגיאוגרפיה הישנים ממשיכים להפנות למשחקים. הקישור הישיר לאנגלית נמצא תחת `games/english/word-journey/`.
 
