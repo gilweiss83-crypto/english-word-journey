@@ -1,9 +1,9 @@
 // Cache this game only. Increment the release when updating the game files.
-const cacheName='nimrod-quest-v1'
-const files=['./','index.html','game.js','art.js','missions.js','style.css','ridge.webp','scenes.webp']
+const cacheName='nimrod-quest-v2'
+const files=['./','index.html','game.js','art.js','missions.js','style.css','ridge.webp','scenes.webp','tsuki.webp','treasures.webp','rubik.woff2','digits.woff2','fredoka.woff2']
 const urls=files.map(path=>new URL(path,self.registration.scope).href)
 self.addEventListener('install',e=>e.waitUntil(
- caches.open(cacheName).then(c=>c.addAll(urls.map(u=>new Request(u,{cache:'reload'}))))
+ caches.open(cacheName).then(c=>c.addAll(urls.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())
 ))
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
  for(const k of await caches.keys())if(k.startsWith('nimrod-quest-')&&k!==cacheName)await caches.delete(k)

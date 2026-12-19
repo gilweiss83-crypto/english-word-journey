@@ -21,16 +21,17 @@ function header(){
  const home=page==='home'
  $('header').innerHTML='<div class="brand">'+(home?art('shield',38)+'<b>שומרי המבצר</b>':button('home',icon('home'),'tool','חזרה למסך הראשי')+'<span>'+art('star',22)+score()+'</span><span>'+art('key',24)+count(keys(),5)+'</span>')+'</div><div class="tools">'+button('help',icon('help')+'<b>איך משחקים?</b>','tool','איך משחקים?')+button('sound',icon(state.sound?'sound':'mute'),'tool',state.sound?'כיבוי צלילים':'הפעלת צלילים')+button('book',icon('book')+'<b>יומן המסע</b>','tool','יומן המסע')+'</div>'
 }
-function start(p){page=p;document.body.className=p;header();window.scrollTo(0,0)}
+function start(p){
+ document.querySelectorAll('.flight,.confetti').forEach(el=>el.remove())
+ page=p;document.body.className=p;header();window.scrollTo(0,0)}
 function focusTitle(){main.querySelector('h1')?.focus({preventScroll:true})}
 function home(){
  won=false;start('home')
- let title=titleArt('סודות','top',['#fffefa','#fff9d9','#fff0c5','#c79a6c'])+titleArt('מבצר נמרוד','bottom',['#fff19a','#ffd448','#ffbe28','#df721b'])
- main.innerHTML='<section class="intro"><div class="overline"><i></i> הרפתקה בין חומות הזמן <i></i></div><h1 tabindex="-1" aria-label="סודות מבצר נמרוד">'+title+'</h1><p>פתרו 18 משימות, אספו 5 מפתחות<br>ופתחו את דלת הסתרים של המבצר.</p>'+button('play',(state.n===18?'לתוצאות המסע':state.n?'ממשיכים במסע':'יוצאים למסע')+icon('arrow',29),'primary play')+
- (state.n?'<div class="resume">'+(state.n<18?'שלב '+(1+Math.floor(state.n/3))+' · משימה '+(1+state.n%3):'כל השלבים הושלמו')+'  ·  '+score()+' נקודות</div>':'')+'</section>'+
+ main.innerHTML='<section class="intro"><div class="overline"><i></i> הרפתקה עם צוקי <i></i></div><h1 tabindex="-1"><span>סודות</span><span>מבצר נמרוד</span></h1><p>'+ (state.n===18?'פתחתם את דלת הסתרים!<br>המסע הושלם.':keys()===5?'כל המפתחות אצלנו!<br>בואו נפתח את דלת הסתרים.':'הדלת הסודית נעולה!<br>תעזרו לי למצוא את 5 המפתחות?')+'</p>'+button('play',(state.n===18?'לתוצאות המסע':state.n?'ממשיכים במסע':'יוצאים למסע')+icon('arrow',29),'primary play')+
+ (state.n?'<div class="resume">'+(state.n<18?'שלב '+(1+Math.floor(state.n/3))+' · משימה '+(1+state.n%3):'כל השלבים הושלמו')+'  ·  '+score()+' נקודות</div>':'')+'</section>'+button('meet','<i></i>','magic','לחצו להכיר את צוקי')+
  '<nav class="route" aria-label="שלבי המסע">'+stages.map(([name,id],i)=>{
  let done=state.n>=(i+1)*3,active=Math.floor(state.n/3)===i
- return button('stage:'+i,'<span class="marker">'+art(id,38)+(active?'':('<small>'+icon(done?'check':'lock',15)+'</small>'))+'</span><strong>'+name+'</strong>','node '+(done?'done':active?'active':'locked'),'שלב '+(i+1)+' · '+name+(done?' · הושלם':active?' · פתוח':' · נעול'))
+ return button('stage:'+i,'<span class="marker">'+art(id,52)+(active?'':('<small>'+icon(done?'check':'lock',15)+'</small>'))+'</span><strong>'+name+'</strong>','node '+(done?'done':active?'active':'locked'),'שלב '+(i+1)+' · '+name+(done?' · הושלם':active?' · פתוח':' · נעול'))
  }).join('')+'</nav>'
  focusTitle()
 }
@@ -39,10 +40,14 @@ function dialog(title,content){
  if(!modal.open)modal.showModal()
  modal.scrollTop=0
 }
+function meet(){
+ dialog('נעים להכיר!',buddy('wave')+'<p>אני צוקי, שפן סלע. גיליתי דלת מסתורית בין החומות של מבצר נמרוד. יש עליה חמישה סמלים. נראה לי שהם קוד!</p><p>בכל שלב נמצא רמז חדש. לחצו עליי בתמונה של כל שלב כדי לגלות עוד משהו על המקום.</p>'+button('begin',state.n?'בואו נמשיך':'אני איתך, צוקי!','primary'))
+}
 function help(){
- dialog('איך משחקים?',`<p>הרפתקה לכיתות ו׳–ז׳ · 6 שלבים · 18 משימות</p><p>על דלת סודית במבצר נמרוד חקוקים חמישה סמלים. כדי לפתוח אותה צריך להתחקות אחרי הבנאים, השומרים ובעלי החיים של הרכס.</p>
- <ul><li>בכל אחד מששת השלבים מחכות שלוש משימות. קוראים את העדויות ופותרים את החידה.</li><li>בסיום כל אחד מחמשת השלבים הראשונים מקבלים מפתח עם ספרה. המפתחות נשמרים ביומן המסע.</li><li>כל משימה שווה 100 נקודות. כל בדיקה שגויה מורידה 10 נקודות ושימוש ברמז מוריד 15. תמיד מקבלים לפחות 40 נקודות על פתרון.</li></ul>
- <p>${saved?'ההתקדמות נשמרת בדפדפן במכשיר הזה.':'השמירה במכשיר הזה חסומה. השאירו את המשחק פתוח.'} אפשר לשחק יחד ולהחליף תפקידים בכל משימה.</p>
+ dialog('איך משחקים?',`<p>מחכות לכם <b>18 משימות ב־6 שלבים.</b> המטרה היא לפתוח עם צוקי את דלת הסתרים.</p>
+ <ul><li>פתרו 3 משימות כדי לפתוח את השלב הבא. בכל אחד מחמשת השלבים הראשונים תקבלו מפתח.</li><li>לחצו על הספר למעלה כדי לראות את המפתחות שלכם. בשלב האחרון הם יעזרו לכם לגלות את הקוד.</li><li>לחצו על צוקי בתמונה כדי לגלות עוד משהו על המקום.</li></ul>
+ <details><summary>איך מקבלים נקודות?</summary><p>כל משימה מתחילה ב־100 נקודות. טעות עולה 10 נקודות ורמז עולה 15. גם אם תנסו שוב ושוב, תקבלו לפחות 40 נקודות כשתצליחו.</p></details>
+ <p>${saved?'המשחק זוכר איפה עצרתם בדפדפן הזה.':'אי אפשר לשמור במכשיר הזה. השאירו את המשחק פתוח.'}</p>
  <details><summary>מה אמיתי ומה דמיוני?</summary><p>המבנים, התקופות ובעלי החיים מבוססים על מידע של רשות הטבע והגנים. האיורים, האוצר, הדמויות והחידות נוצרו למשחק. האיורים אינם שחזור מדויק, והמשחק אינו מסלול ניווט בשטח.</p><a target="_blank" rel="noopener" href="https://www.parks.org.il/wp-content/uploads/2025/03/nimrod.pdf">דפדפת גן לאומי מבצר נמרוד ↗</a><br><a target="_blank" rel="noopener" href="https://www.parks.org.il/reserve-park/גן-לאומי-מבצר-נמרוד-קלעת-נמרוד/">ההיסטוריה ומבני המבצר ↗</a><br><a target="_blank" rel="noopener" href="https://www.parks.org.il/new/בעלי-חיים-בשמורת-טבע-נחל-חרמון-בניאס/">בעלי החיים בבניאס ↗</a></details>
  ${state.n?button('reset',icon('reset')+'התחלה מחדש','sub'):''}`)
 }
@@ -56,7 +61,7 @@ function openStage(i){
  if(i*3+3<=state.n)return dialog('שלב '+(i+1)+' · '+stages[i][0],missions.slice(i*3,i*3+3).map((m,j)=>'<p><b>'+m[1]+' · '+state.points[i*3+j]+' נק׳</b><br>'+m[5]+'</p>').join('')+button('close','חזרה למסע','primary'))
  play()
 }
-function scene(i){return '<div class="scene" style="--x:'+(i%2*100)+'%;--y:'+Math.floor(i/2)*50+'%"></div>'}
+function scene(i){return '<div class="scene scene'+i+'" style="--x:'+(i%2*100)+'%;--y:'+Math.floor(i/2)*50+'%"></div>'}
 function play(){
  if(state.n===18)return finish()
  step=state.n;stage=Math.floor(step/3);task=missions[step];won=false
@@ -64,9 +69,9 @@ function play(){
  if(['order','match'].includes(task[0])&&attempt.items.join('')==='0123')attempt.items.reverse()
  if(task[0]==='match'&&attempt.left.join()===attempt.items.join())attempt.left.reverse()
  start('quest')
- main.innerHTML=`<article class="panel"><aside>${scene(stage)}<div class="caption"><span>שלב ${stage+1} מתוך 6</span><h2>${stages[stage][0]}</h2></div></aside>
- <section class="puzzle"><div class="progress">משימה ${step%3+1} מתוך 3 <div class="bars">${[0,1,2].map(i=>'<i class="'+(i<=step%3?'lit':'')+'"></i>').join('')}</div>${button('hint',icon('hint',18)+(state.hint?'רמז':'רמז (−15)'),'hint')}</div>
- <h1 tabindex="-1">${task[1]}</h1><p class="story">${task[2]}</p><div id="hint" ${state.hint?'':'hidden'}>${task[4]}</div><div id="board"></div><div id="feedback" role="status"></div><div id="action"></div></section></article>`
+ main.innerHTML=`<article class="panel"><aside>${scene(stage)}${button('talk','<span>?</span>','talk','צוקי מספר על המקום')}<div class="caption"><span>שלב ${stage+1} מתוך 6</span><h2>${stages[stage][0]}</h2></div></aside>
+ <section class="puzzle"><div class="progress">משימה ${step%3+1} מתוך 3 <div class="bars">${[0,1,2].map(i=>'<i class="'+(i<=step%3?'lit':'')+'"></i>').join('')}</div>${button('hint',icon('hint',18)+(state.hint?'רמז':'רמז <bdi dir="ltr">−15</bdi>'),'hint')}</div>
+ <h1 tabindex="-1">${task[1]}</h1><p class="story">${task[2].split('|')[0]}<b>${task[2].split('|')[1]}</b></p><div id="hint" ${state.hint?'':'hidden'}>${buddy('think')}<span>${task[4]}</span></div><div id="board"></div><div id="feedback" role="status"></div><div id="action"></div></section></article>`
  draw();focusTitle()
 }
 function draw(){
@@ -74,11 +79,11 @@ function draw(){
  const option=(i,t,cl='')=>button('opt:'+i,t,'option '+cl)
  switch(kind){
  case 'pick':case 'multi':case 'order':
- b='<div class="options">'+a.items.map((i,j)=>option(i,'<span>'+(kind==='pick'?'אבגד'[j]:sel.includes(i)?kind==='order'?sel.indexOf(i)+1:icon('check',17):'')+'</span>'+data[i],sel.includes(i)?'selected':'')).join('')+'</div>'
+ b='<div class="options '+(step===0?'landscapes':'')+'">'+a.items.map((i,j)=>option(i,(step===0?terrain(i):'')+'<span>'+(kind==='pick'?'אבגד'[j]:sel.includes(i)?kind==='order'?sel.indexOf(i)+1:icon('check',17):'')+'</span>'+data[i],sel.includes(i)?'selected':'')).join('')+'</div>'
  ready=sel.length===(kind==='pick'?1:kind==='multi'?2:4)
  break
  case 'compass':
- b='<div class="compass">'+[2,1,3,0].map(i=>option(i,data[i],sel.includes(i)?'selected':'')).join('')+'<span>✥</span></div>';ready=sel.length;break
+ b='<div class="compass">'+[2,1,3,0].map(i=>option(i,data[i],sel.includes(i)?'selected':'')).join('')+'<span class="dial" style="--angle:'+([180,270,0,90][sel[0]]??-28)+'deg"><i></i></span></div>';ready=sel.length;break
  case 'match':
  b='<div class="pairs">'+[a.items,a.left].map((col,j)=>'<div>'+col.map(i=>button('pair:'+(j*4+i),(a.paired.includes(i)?icon('check',16):'')+data[i][j],'option '+(sel[j]===i?'selected':a.paired.includes(i)?'paired':''),'',a.paired.includes(i))).join('')+'</div>').join('')+'</div>'
  ready=a.paired.length===4;break
@@ -86,13 +91,17 @@ function draw(){
  let code=kind==='code',max=code?5:2
  b='<div class="digits" dir="ltr">'+Array.from({length:max},(_,i)=>'<div>'+(code?art(stages[state.code[i]][1],30):'')+'<strong>'+(a.value[i]??'–')+'</strong></div>').join('')+'</div>'
  +'<div class="pad" dir="ltr">'+[1,2,3,4,5,6,7,8,9,0].map(i=>button('digit:'+i,i,'option')).join('')+button('erase','⌫','option','מחיקת ספרה')+'</div>'
- if(code)b+='<div class="codehelp">משמאל לימין · '+state.code.map((i,j)=>(j+1)+'. '+stages[i][2]).join(' · ')+'</div>'
+ if(code)b+=button('book',icon('book',18)+'הצגת המפתחות שלי','sub keybook')
  ready=code?a.value.length===5:a.value.length>0;break}
  case 'pipes':b=pipeBoard();ready=a.flow;break
  case 'maze':b=mazeBoard();ready=a.pos===34&&a.loot.length===2;break
  }
+ if(kind==='order'||kind==='multi'||kind==='match'){
+  let n=kind==='match'?a.paired.length:sel.length
+  b+='<div class="tally">'+(kind==='order'?'תחנות שסידרתם':kind==='multi'?'בחירות':'זוגות שמצאתם')+' · '+n+' מתוך '+(kind==='multi'?2:4)+'</div>'
+ }
  $('#board').innerHTML=b
- $('#action').innerHTML=button('check',kind==='code'?'פתיחת המנעול':kind==='maze'?'יוצאים מהמבוך':kind==='pipes'?'הזרמת מים':'בדיקת תשובה','primary','',!ready)
+ $('#action').innerHTML=button('check',kind==='code'?'פתיחת המנעול':kind==='maze'?'יוצאים מהמבוך':kind==='pipes'?(ready?'ממלאים את המאגר!':'חברו את התעלות'):'בואו נבדוק','primary','',!ready)
 }
 function pipeBoard(){
  // Direction 0 is north, then clockwise. One continuous route from west to east.
@@ -109,13 +118,15 @@ function pipeBoard(){
 const maze=['...#...','##...#.','...##.#','.#....#','...##..'].join('')
 function mazeBoard(){
  return '<div class="maze" dir="ltr">'+[...maze].map((c,i)=>{
- let item=i===4?'scroll':i===28?'water':i===34?'gate':null
- let label=i===attempt.pos?'השליח':i===34?'הדלת':attempt.loot.includes(i)?'שביל':i===4?'המגילה':i===28?'מים':'שביל'
- return c==='#'?'<div></div>':button('move:'+i,i===attempt.pos?art('shield',25):item&&!attempt.loot.includes(i)?art(item,23):i===0?'⚑':'','square',label+' · שורה '+(1+Math.floor(i/7))+' טור '+(i%7+1))
+ let item=i===4?'scroll':i===28?'water':i===34?'tower':null
+ let label=i===attempt.pos?'צוקי':i===34?'הדלת':attempt.loot.includes(i)?'שביל':i===4?'המגילה':i===28?'מים':'שביל'
+ return c==='#'?'<div></div>':button('move:'+i,i===attempt.pos?buddy('wave'):item&&!attempt.loot.includes(i)?art(item,23):i===0?'⚑':'','square '+(i===attempt.pos?'here':''),label+' · שורה '+(1+Math.floor(i/7))+' טור '+(i%7+1))
  }).join('')+'</div><div class="codehelp">נאספו '+attempt.loot.length+' מתוך 2 פריטים</div>'
 }
 function wrong(msg){
- state.mistakes++;save();tone([240,170]);$('#feedback').textContent=msg
+ state.mistakes++;save();tone([240,170]);$('#feedback').innerHTML=buddy('think')+'<span>'+msg+'</span>'
+ requestAnimationFrame(()=>$('#feedback')?.scrollIntoView({block:'nearest',behavior:reduce()?'instant':'smooth'}))
+ if(reduce())return
  $('#board').animate?.([{transform:'translateX(-4px)'},{transform:'translateX(4px)'},{transform:'translateX(0)'}],{duration:180})
 }
 function check(){
@@ -132,29 +143,35 @@ function check(){
  case 'pipes':valid=a.flow
  }
  if(!valid){
- let msg='עוד ניסיון! '+(state.hint||state.mistakes?task[4]:'קראו שוב את הרמזים במשימה או לחצו על הנורה.')
+ let msg=['נסו לחשוב על שני דברים ביחד. מאיפה רואים רחוק ולאן קשה לטפס?','האויב יחפש את הדרך הקלה ביותר לעלות. איפה כדאי לחכות לו?',null,'איזו תשובה מתאימה לשנה ולשליט שמופיעים על האבן?',null,'זכרו שהשנה 674 כתובה בלוח אחר. נסו להשוות לפי אותו לוח.','גם במצור השומרים צריכים להגיע אל המים. אפשר לעשות את זה בלי לצאת מהשער?',null,'אל תשכחו להוריד את המים שנשמרו לחירום לפני החלוקה.',null,'האוכל נשאר במקום. מה השתנה כשפינו את הסלעים?','בדקו שוב את שתי הבחירות. אולי אחת מהן מזיזה משהו או מושכת חיה?', 'אם הקיר היה פעם בחוץ, מה בנו סביבו?',null,'נסו לחלק את הפנסים לשתי קבוצות שוות.','דמיינו שאתם רוצים לצאת מהמבצר בלי שאף אחד יראה אתכם.'][step]||'כמעט! בואו ננסה שוב.'
+ if(state.mistakes>0&&!state.hint)msg=task[4]
  if(kind==='order'){let good=sel.findIndex((x,i)=>i!==x);msg=good?'הסדר נכון עד תחנה '+good+'. המשיכו משם.':'צריך להתחיל בתחנה אחרת. '+task[4];sel.splice(good)}
  if(kind==='code'){let n=state.code.filter((x,i)=>stages[x][4]===Number(a.value[i])).length;msg=n+' מתוך 5 ספרות במקום הנכון. בדקו ביומן ונסו שוב משמאל לימין.'}
  a.value='';if(kind!=='order')a.chosen=[]
  wrong(msg);draw();return
  }
- won=true
+ won=true;$('.asideTip')?.remove()
  let earned=Math.max(40,100-state.mistakes*10-(state.hint?15:0))
  state.points.push(earned);state.n++;state.hint=false;state.mistakes=0
  if(state.n===18)state.best=Math.max(state.best,score())
  save();header()
  let end=state.n%3===0,last=state.n===18,s=stages[stage]
  tone(end?[392,494,587,784,988]:[523,659,784],.11)
- $('.puzzle').innerHTML=`<div class="reward"><div class="prize">${art(last?'chest':end?'key':'star',68)}</div><strong>+${earned} נקודות</strong><h1 tabindex="-1">${last?'דלת הסתרים נפתחה!':end?'מפתח חדש ביומן!':['בדיוק כך!','פיצחתם את החידה!','כל הכבוד!'][step%3]}</h1><p>${task[5]}</p>
+ $('.puzzle').innerHTML=`<div class="reward">${last?reveal():'<div class="prize">'+buddy(end?'wink':'cheer')+(end?'':art('star',54))+'</div>'}<strong>+${earned} נקודות</strong><h1 tabindex="-1">${last?'דלת הסתרים נפתחה!':end?'מפתח חדש ביומן!':['בדיוק כך!','פיצחתם את החידה!','כל הכבוד!'][step%3]}</h1><p>${task[5]}</p>
  ${end&&!last?'<div class="found">'+art(s[1],34)+'<div><b>'+s[2]+'</b><br>'+s[3]+'</div><strong>'+s[4]+'</strong></div>':''}
  ${button('play',(last?'לסיכום המסע':end?'לשלב הבא · '+stages[stage+1][0]:'למשימה הבאה')+icon('arrow'),'primary')}</div>`
  focusTitle();window.scrollTo(0,0)
+ if(last){
+  const door=$('.vault')
+  setTimeout(()=>{if(door.isConnected){burst(door,55,true);tone([523,659,784,1047],.12)}},1350)
+ }else burst($('.prize'),end?34:18,true)
+ if(end&&!last)deliverKey()
  if(!saved)toast('השמירה במכשיר חסומה. השאירו את המשחק פתוח.')
 }
 function finish(){
  start('finish')
- main.innerHTML='<section class="final">'+art('chest',74)+'<h1 tabindex="-1">שומרי המבצר!</h1><p>השלמתם 18 משימות ופתחתם את מעבר הסתרים.</p><div class="total">'+art('star',34)+count(score(),1800)+'</div><p>פתרונות בלי טעויות ורמזים · '+state.points.filter(n=>n===100).length+'<br>שיא במכשיר · '+state.best+'</p><div class="summary">'+stages.map(([n,id],i)=>button('stage:'+i,art(id,24)+n+'<b>'+state.points.slice(i*3,i*3+3).reduce((x,y)=>x+y,0)+'</b>','sub')).join('')+'</div>'+button('reset','למסע חדש'+icon('reset'),'primary')+button('home','למסך הראשי','sub')+'</section>'
- focusTitle()
+ main.innerHTML='<section class="final">'+art('chest',74)+'<h1 tabindex="-1">הפכתם לשומרי המבצר!</h1><p>השלמתם 18 משימות ופתחתם את מעבר הסתרים.</p><div class="total">'+art('star',34)+count(score(),1800)+'</div><p>פתרונות בלי טעויות ורמזים · '+state.points.filter(n=>n===100).length+'<br>שיא במכשיר · '+state.best+'</p><div class="summary">'+stages.map(([n,id],i)=>button('stage:'+i,art(id,24)+n+'<b>'+state.points.slice(i*3,i*3+3).reduce((x,y)=>x+y,0)+'</b>','sub')).join('')+'</div>'+button('reset','למסע חדש'+icon('reset'),'primary')+button('home','למסך הראשי','sub')+'</section>'
+ focusTitle();burst($('.total'),64,true)
 }
 function act(cmd){
  let [action,val]=cmd.split(':'),i=Number(val)
@@ -162,6 +179,9 @@ function act(cmd){
  if(action!=='check')tone([410],.045)
  switch(action){
  case 'home':return home()
+ case 'talk':return guideText()
+ case 'meet':return meet()
+ case 'begin':modal.close();return play()
  case 'play':return play()
  case 'stage':return openStage(i)
  case 'help':return help()
@@ -171,10 +191,11 @@ function act(cmd){
  case 'again':modal.close();state=fresh(state.best,state.sound);save();return play()
  }
  if(page!=='quest'||won)return
- let a=attempt,s=a.chosen
+ let a=attempt,s=a.chosen,from=a.pos,paired=a.paired.length
+ let oldAngle=$('.dial')?.style.getPropertyValue('--angle')
  $('#feedback').textContent=''
  switch(action){
- case 'hint':state.hint=true;save();$('#hint').hidden=false;$('.hint').innerHTML=icon('hint',18)+'רמז';return
+ case 'hint':state.hint=true;save();$('#hint').hidden=false;$('.hint').innerHTML=icon('hint',18)+'רמז';$('#hint').scrollIntoView({block:'nearest'});return
  case 'check':return check()
  case 'opt':
  if(task[0]==='order'){if(s.includes(i))s.splice(s.indexOf(i),1);else s.push(i)}
@@ -190,12 +211,23 @@ function act(cmd){
  case 'move':
  if(maze[i]!=='.'||Math.abs(Math.floor(a.pos/7)-Math.floor(i/7))+Math.abs(a.pos%7-i%7)!==1)return toast('אפשר לעבור רק לשביל סמוך, בלי אלכסון')
  a.pos=i
- if([4,28].includes(i)&&!a.loot.includes(i)){a.loot.push(i);tone([523,784])}
+ if([4,28].includes(i)&&!a.loot.includes(i)){a.loot.push(i);tone([523,784]);burst($('[data-do="move:'+i+'"]'))}
  if(i===34&&a.loot.length<2)toast('חזרו לאסוף את שני הפריטים לפני היציאה')
  break
  }
  let keyboard=document.activeElement?.matches('button')
  draw()
+ if(action==='move')animateMove(from,i)
+ if(!reduce()){
+  if(action==='rotate'){
+   const tile=$('[data-do="'+cmd+'"] svg')
+   tile.animate([{transform:'rotate(-90deg)'},{transform:'rotate(0deg)'}],{duration:185,easing:'ease-out'})
+   if(a.flow){tone([520,680,820]);burst(tile)}
+  }
+  if(action==='opt'&&task[0]==='compass')$('.dial i').animate([{transform:'rotate('+oldAngle+')'},{transform:'rotate('+$('.dial').style.getPropertyValue('--angle')+')'}],{duration:500,easing:'cubic-bezier(.2,.86,.26,1.27)'})
+  if(action==='opt'||action==='pair')$('[data-do="'+cmd+'"]')?.animate([{transform:'scale(.95)'},{transform:'scale(1)'}],{duration:180})
+  if(a.paired.length>paired)burst($('[data-do="'+cmd+'"]'),10)
+ }
  if(keyboard)document.querySelector('[data-do="'+cmd+'"]:not(:disabled)')?.focus({preventScroll:true})
 }
 document.addEventListener('click',e=>{let el=e.target.closest('[data-do]');if(el&&!el.disabled)act(el.dataset.do)})
@@ -213,5 +245,10 @@ save()
 $('#sparks').innerHTML=Array.from({length:24},(_,i)=>'<i style="left:'+Math.random()*100+'%;bottom:'+Math.random()*42+'%;animation-delay:-'+Math.random()*9+'s"></i>').join('')
 home()
 if('serviceWorker' in navigator && location.protocol!=='file:'){
- navigator.serviceWorker.register('./sw.js').catch(()=>{})
+ const controlled=!!navigator.serviceWorker.controller
+ let refreshing=false
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{
+  if(controlled&&!refreshing&&page==='home'&&!modal.open){refreshing=true;location.reload()}
+ })
+ navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(()=>{})
 }
