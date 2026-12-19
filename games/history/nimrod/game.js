@@ -27,7 +27,7 @@ function start(p){
 function focusTitle(){main.querySelector('h1')?.focus({preventScroll:true})}
 function home(){
  won=false;start('home')
- main.innerHTML='<section class="intro"><div class="overline"><i></i> הרפתקה עם צוקי <i></i></div><h1 tabindex="-1"><span>סודות</span><span>מבצר נמרוד</span></h1><p>'+ (state.n===18?'פתחתם את דלת הסתרים!<br>המסע הושלם.':keys()===5?'כל המפתחות אצלנו!<br>בואו נפתח את דלת הסתרים.':'הדלת הסודית נעולה!<br>תעזרו לי למצוא את 5 המפתחות?')+'</p>'+button('play',(state.n===18?'לתוצאות המסע':state.n?'ממשיכים במסע':'יוצאים למסע')+icon('arrow',29),'primary play')+
+ main.innerHTML='<section class="intro"><div class="overline"><i></i>'+button('prologue',icon('book',19)+'הסיפור של המבצר','storyhome')+'<i></i></div><h1 tabindex="-1"><span>סודות</span><span>מבצר נמרוד</span></h1><p>'+ (state.n===18?'פתחתם את דלת הסתרים!<br>המסע הושלם.':keys()===5?'כל המפתחות אצלנו!<br>בואו נפתח את דלת הסתרים.':'הדלת הסודית נעולה!<br>תעזרו לי למצוא את 5 המפתחות?')+'</p>'+button('play',(state.n===18?'לתוצאות המסע':state.n?'ממשיכים במסע':'יוצאים למסע')+icon('arrow',29),'primary play')+
  (state.n?'<div class="resume">'+(state.n<18?'שלב '+(1+Math.floor(state.n/3))+' · משימה '+(1+state.n%3):'כל השלבים הושלמו')+'  ·  '+score()+' נקודות</div>':'')+'</section>'+button('meet','<i></i>','magic','לחצו להכיר את צוקי')+
  '<nav class="route" aria-label="שלבי המסע">'+stages.map(([name,id],i)=>{
  let done=state.n>=(i+1)*3,active=Math.floor(state.n/3)===i
@@ -48,11 +48,56 @@ function help(){
  <ul><li>פתרו 3 משימות כדי לפתוח את השלב הבא. בכל אחד מחמשת השלבים הראשונים תקבלו מפתח.</li><li>לחצו על הספר למעלה כדי לראות את המפתחות שלכם. בשלב האחרון הם יעזרו לכם לגלות את הקוד.</li><li>לחצו על צוקי בתמונה כדי לגלות עוד משהו על המקום.</li></ul>
  <details><summary>איך מקבלים נקודות?</summary><p>כל משימה מתחילה ב־100 נקודות. טעות עולה 10 נקודות ורמז עולה 15. גם אם תנסו שוב ושוב, תקבלו לפחות 40 נקודות כשתצליחו.</p></details>
  <p>${saved?'המשחק זוכר איפה עצרתם בדפדפן הזה.':'אי אפשר לשמור במכשיר הזה. השאירו את המשחק פתוח.'}</p>
- <details><summary>מה אמיתי ומה דמיוני?</summary><p>המבנים, התקופות ובעלי החיים מבוססים על מידע של רשות הטבע והגנים. האיורים, האוצר, הדמויות והחידות נוצרו למשחק. האיורים אינם שחזור מדויק, והמשחק אינו מסלול ניווט בשטח.</p><a target="_blank" rel="noopener" href="https://www.parks.org.il/wp-content/uploads/2025/03/nimrod.pdf">דפדפת גן לאומי מבצר נמרוד ↗</a><br><a target="_blank" rel="noopener" href="https://www.parks.org.il/reserve-park/גן-לאומי-מבצר-נמרוד-קלעת-נמרוד/">ההיסטוריה ומבני המבצר ↗</a><br><a target="_blank" rel="noopener" href="https://www.parks.org.il/new/בעלי-חיים-בשמורת-טבע-נחל-חרמון-בניאס/">בעלי החיים בבניאס ↗</a></details>
+ <details><summary>מה אמיתי ומה דמיוני?</summary><p>הסיפור מבוסס על שלט ההסבר במבצר ועל מידע של רשות הטבע והגנים. שנת 1227 היא תאריך הכתובת הקדומה. לפי השלט, החלק המזרחי נבנה ב־1228. האיורים, האוצר, הדמויות והחידות נוצרו למשחק. האיורים אינם שחזור מדויק, והמשחק אינו מסלול ניווט בשטח.</p><a target="_blank" rel="noopener" href="https://www.parks.org.il/wp-content/uploads/2025/03/nimrod.pdf">דפדפת גן לאומי מבצר נמרוד ↗</a><br><a target="_blank" rel="noopener" href="https://www.parks.org.il/reserve-park/גן-לאומי-מבצר-נמרוד-קלעת-נמרוד/">ההיסטוריה ומבני המבצר ↗</a><br><a target="_blank" rel="noopener" href="https://www.parks.org.il/new/בעלי-חיים-בשמורת-טבע-נחל-חרמון-בניאס/">בעלי החיים בבניאס ↗</a></details>
  ${state.n?button('reset',icon('reset')+'התחלה מחדש','sub'):''}`)
 }
+// Dates for the eastern section and the expansion follow the sign at the park.
+// The date of the early inscription is distinct from the date of the eastern section.
+const chapters=[
+ ['האגדה','יד ארוכה עד הבניאס','wave',
+  'היי, אני צוקי! לפי אגדה מקומית, נמרוד הצייד בנה כאן ארמון. כשהיה צמא, הוא פשוט הושיט יד מההר עד לנחל הבניאס ושתה!',
+  'האגדה מסבירה את שם המבצר. אבל מי באמת בנה אותו?',
+  'הבניאס זורם בעמק מתחת לרכס של מבצר נמרוד'],
+ ['1228','למה לבנות על ההר?','think',
+  'דרך חשובה עברה מצור לדמשק וחצתה את עמק החולה. לפני כ־800 שנה חששו האיובים, שליטי האזור, שהצלבנים יגיעו לדמשק בדרך הזאת. מההר יכלו לראות אותם מרחוק.',
+  'ב־1228 בנה אלעזיז עות׳מאן, מושל הבניאס, את החלק המזרחי של המבצר. ב־1230 הוא הרחיב אותו מערבה.',
+  'בנאים מרימים אבן גדולה בעזרת חבל וגלגלת על רכס ההר'],
+ ['1260','מה עושה אריה על החומה?','think',
+  'ב־1260 פלשו המונגולים ופגעו במבצר. עוד באותה שנה הביסו אותם הממלוכים. בייברס, שליט הממלוכים, מסר את המבצר לסגנו ביליכ, ששיקם וחיזק אותו.',
+  'רואים את האריה החקוק באבן? זה היה הסמל של בייברס. בשנת 1275 חקקו כאן גם כתובת לכבודו.',
+  'סתת חוצב באבן את דמות האריה, סמלו של בייברס'],
+ ['היום','מבית סוהר לדלת סודית','wink',
+  'כשהצלבנים עזבו את הארץ, כבר היה פחות צורך בשומרים. במאה ה־15 הפך המבצר לבית סוהר, ואחר כך ננטש. היום אפשר לטייל בין החומות ולגלות מעבר סתרים אמיתי.',
+  'במשחק שלנו מצאתי דלת עם חמישה סמלים. בואו נחפש יחד את המפתחות!',
+  'החומות ושרידי המגדלים של מבצר נמרוד כיום']
+]
+let chapterIndex=0,readingFromBook=false
+function showChapter(index,fromBook=readingFromBook){
+ if(!chapters[index])return
+ chapterIndex=index;readingFromBook=fromBook
+ const [,title,mood,body,note,alt]=chapters[index],last=index===chapters.length-1
+ const leave=fromBook?'חזרה ליומן':state.n===18?'לתוצאות המסע':state.n?'להמשך המשחק':'למשימה הראשונה'
+ const next=last?leave:['מי בנה את המבצר?','מה קרה לחומות?','ומה קרה אחר כך?'][index]
+ const line=chapters.map(([label],j)=>button('chapter:'+j,'<i></i>'+label,'era '+(j===index?'now':j<index?'past':''),'פרק '+(j+1)+' · '+label)).join('')
+ modal.innerHTML=`<div class="chronicle">
+ <div class="history-top"><h2 id="dtitle">הסיפור של מבצר נמרוד</h2>${button('leaveStory',fromBook?'חזרה ליומן':'דלגו למשחק','skip')}</div>
+ <div class="historical-art"><div role="img" aria-label="${alt}" style="--x:${index%2*100}%;--y:${Math.floor(index/2)*100}%"></div>${buddy(mood)}</div>
+ <nav aria-label="ציר הזמן של המבצר">${line}</nav>
+ <section aria-live="polite"><h3 tabindex="-1">${title}</h3><p>${body}</p><p>${note}</p></section>
+ <div class="history-buttons">${index?button('chapter:'+(index-1),icon('arrow',23),'sub previous','לפרק הקודם'):''}
+ ${button(last?'leaveStory':'chapter:'+(index+1),next+icon('arrow',22),'primary')}</div></div>`
+ if(!modal.open)modal.showModal()
+ modal.querySelector('.now').setAttribute('aria-current','step')
+ modal.scrollTop=0
+ modal.querySelector('h3').focus({preventScroll:true})
+}
+function leaveStory(){
+ if(readingFromBook)return book()
+ state.storySeen=true;save();modal.close();play()
+}
+
 function book(){
- dialog('יומן המסע','<div class="stats">'+art('key',26)+count(keys(),5)+' מפתחות · '+state.n+' מתוך 18 משימות</div>'+
+ dialog('יומן המסע',button('history',art('scroll',32)+'הסיפור של מבצר נמרוד'+icon('arrow',20),'sub storylink')+'<div class="stats">'+art('key',26)+count(keys(),5)+' מפתחות · '+state.n+' מתוך 18 משימות</div>'+
  stages.slice(0,5).map(([name,id,item,info,n],i)=>'<div class="record '+(i>=keys()?'closed':'')+'">'+art(id,34)+'<div><b>'+item+'</b><div>'+(i<keys()?info:'ייפתח בסיום שלב '+(i+1))+'</div></div><strong>'+(i<keys()?n:icon('lock'))+'</strong></div>').join('')+
  (state.n?'<details><summary>מה גילינו עד עכשיו?</summary>'+missions.slice(0,state.n).map((m,i)=>'<p><b>'+m[1]+' · '+state.points[i]+' נק׳</b><br>'+m[5]+'</p>').join('')+'</details>':'')+button('close','חזרה למשחק','primary'))
 }
@@ -63,6 +108,7 @@ function openStage(i){
 }
 function scene(i){return '<div class="scene scene'+i+'" style="--x:'+(i%2*100)+'%;--y:'+Math.floor(i/2)*50+'%"></div>'}
 function play(){
+ if(!state.storySeen&&state.n===0)return showChapter(0,false)
  if(state.n===18)return finish()
  step=state.n;stage=Math.floor(step/3);task=missions[step];won=false
  attempt={items:Array.isArray(task[3])?shuffled(task[3].map((_,i)=>i)):[],chosen:[],paired:[],left:shuffled([0,1,2,3]),value:'',tiles:[0,1,2,0,0,1,2,0,0],pos:0,loot:[]}
@@ -183,6 +229,10 @@ function act(cmd){
  case 'meet':return meet()
  case 'begin':modal.close();return play()
  case 'play':return play()
+ case 'history':return showChapter(0,true)
+ case 'prologue':return showChapter(0,false)
+ case 'chapter':return showChapter(i)
+ case 'leaveStory':return leaveStory()
  case 'stage':return openStage(i)
  case 'help':return help()
  case 'book':return book()
@@ -233,6 +283,11 @@ function act(cmd){
 document.addEventListener('click',e=>{let el=e.target.closest('[data-do]');if(el&&!el.disabled)act(el.dataset.do)})
 modal.addEventListener('click',e=>{if(e.target===modal&&e.clientX>=0){let r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()}})
 document.addEventListener('keydown',e=>{
+ if(modal.open&&modal.querySelector('.chronicle')&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
+  const offset={ArrowLeft:1,ArrowRight:-1}[e.key]
+  if(offset){e.preventDefault();showChapter(chapterIndex+offset)}
+  return
+ }
  if(page!=='quest'||won||modal.open||e.ctrlKey||e.metaKey||e.altKey)return
  if(['number','code'].includes(task[0])){
  if(/^\d$/.test(e.key))act('digit:'+e.key)

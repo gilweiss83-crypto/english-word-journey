@@ -243,3 +243,54 @@ summary{font-weight:600;color:var(--aqua);margin-bottom:10px}
 @media(min-width:741px) and (min-aspect-ratio:1/1){
  .terrain{height:clamp(90px,12vh,120px)}
 }
+/* The prologue can also be read from the journal without leaving a puzzle. */
+.storyhome{gap:7px;font-weight:700;text-shadow:inherit;min-height:36px;padding:0 8px}
+.storyhome:hover{text-decoration:underline}
+dialog>.storylink{margin:0 0 14px;background:#fff0bf;border-color:#efd58d;color:#5f421a;min-height:49px}
+dialog:has(.chronicle){padding:0;width:min(94vw,586px);max-height:94svh;scrollbar-width:thin;border-radius:24px}
+.chronicle{--inset:clamp(17px,4vw,29px);display:flex;flex-direction:column}
+.history-top,.history-buttons,.chronicle nav{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.history-top{padding:9px var(--inset);background:#0b4558;color:white}
+.history-top h2{font-size:clamp(19px,4.9vw,25px);line-height:1.15}
+.skip{color:#fff1b7;font-size:15px;min-height:38px;white-space:nowrap;text-decoration:underline;text-underline-offset:4px}
+.historical-art{isolation:isolate;position:relative;overflow:hidden;height:clamp(149px,min(51vw,31svh),312px);background:#cfe3e0;container-type:size}
+.historical-art div{position:absolute;width:max(101cqw,179cqh);aspect-ratio:1672/941;top:50%;left:50%;transform:translate(-50%,-50%);background:url(history.webp) var(--x) var(--y)/200% 200%;animation:storyIn .45s ease-out}
+.historical-art .buddy{--pet:clamp(72px,24vw,122px);position:absolute;right:3%;bottom:-3px;filter:drop-shadow(0 2px 6px #321c0e55);animation:pop .44s ease-out}
+@keyframes storyIn{from{opacity:.6;transform:translate(-50%,-49%)}}
+.chronicle nav{margin:10px var(--inset) 0;gap:0}
+.era{width:25%;position:relative;flex-direction:column;gap:3px;color:#536b71;font-size:15px;font-weight:600;isolation:isolate;padding:4px 0}
+.era:not(:last-child):after{position:absolute;content:"";top:11px;right:50%;width:100%;height:3px;background:#c7d7d6;z-index:-1}
+.era i{height:16px;width:16px;border-radius:50%;background:#dce7e6;border:3px solid #98b8b5;box-shadow:0 0 0 3px var(--paper)}
+.era.past:after,.era.past i{background:#169383;border-color:#169383}
+.era.now{color:#00695c;font-weight:800}
+.era.now i{background:#ffd751;border-color:#007e72;transform:scale(1.18)}
+.chronicle section{padding:7px var(--inset) 0;min-height:195px}
+.chronicle h3{font:700 clamp(25px,5vw,31px)/1.12 Fredoka,Rubik,sans-serif;margin:0 0 11px;outline:none}
+.chronicle p{font-size:18px;line-height:1.44;color:#244050;margin:0 0 10px}
+.chronicle p:last-child{color:#075f5a;font-weight:500}
+.history-buttons{padding:9px var(--inset) 23px;margin-top:auto}
+.history-buttons .primary{flex:1;font-size:18px;min-height:49px;padding:9px}
+.previous{width:48px;height:48px;border-radius:15px}
+.previous svg{transform:rotate(180deg)}
+@media(max-width:520px){
+ .history-top h2{font-size:20px}.history-top{gap:5px}
+ .history-top .skip{font-size:14px}
+ .chronicle section{min-height:226px}.chronicle p{font-size:17px}
+ .history-buttons .primary{font-size:17px}
+ .storyhome{color:#fff9df;background:#073c55af;border-radius:24px;padding-inline:14px;font-size:15px;min-height:32px}
+}
+@media(max-height:720px){
+ .historical-art{height:clamp(115px,23svh,168px)}
+ .chronicle section{min-height:auto}
+ .chronicle p{font-size:16px;margin-bottom:8px}
+ .history-top{padding-block:4px}.chronicle nav{margin-top:4px}
+ .history-buttons{padding-block:4px 18px}
+}
+@media(orientation:landscape) and (max-height:540px){
+ dialog:has(.chronicle){width:min(95vw,910px)}
+ .chronicle{display:grid;grid-template-columns:35% 65%;--inset:15px}
+ .history-top{grid-column:1/-1}.historical-art{height:100%;grid-column:1;grid-row:2/5}
+ .chronicle section,.chronicle nav,.history-buttons{grid-column:2}
+ .chronicle h3{font-size:22px}.chronicle p{line-height:1.3}
+}
+@media(max-width:365px){.history-top h2{font-size:18px}.history-top{padding-inline:12px}.history-top .skip{font-size:13px}}
