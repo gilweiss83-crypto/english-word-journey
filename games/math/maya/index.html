@@ -3,6 +3,7 @@
 <head><meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#15b9df">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Cpolygon points=%2750,4 63,38 98,38 70,59 80,94 50,72 20,94 30,59 2,38 37,38%27 fill=%27%23ffb714%27 stroke=%27%23e07f00%27 stroke-width=%275%27/%3E%3C/svg%3E">
 <title>איי המספרים של מאיה | מתמטיקה לכיתה ו׳</title>
 <style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{font-family:Arial,'Noto Sans Hebrew',sans-serif;color:#123865;--ink:#103c70;--teal:#07796c}
@@ -127,6 +128,104 @@ body{overflow-x:hidden}#world{overflow:clip}
 @media(max-height:735px) and (min-width:691px) and (max-width:950px){.title{top:8%}h1{font-size:47px}}
 @media(orientation:portrait) and (min-width:600px){.isle{width:min(38vw,22vh)}}
 .feedback.ok{animation:pop .27s ease-out}
+
+/* ===== UX/animation layer (2026-12-20) ===== */
+:root{--ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.56,.64,1)}
+/* living map */
+.isle .land{animation:idleBob 5.2s ease-in-out infinite}
+.isle:nth-child(2) .land{animation-delay:-1.3s}.isle:nth-child(3) .land{animation-delay:-2.6s}.isle:nth-child(4) .land{animation-delay:-3.9s}
+@keyframes idleBob{0%,100%{translate:0 0}50%{translate:0 -7px}}
+.isle:active .land{animation:none;scale:.96}
+.isle .plaque{transition:transform .25s var(--spring)}
+.isle:hover .plaque,.isle:focus-visible .plaque{transform:scale(1.07) rotate(-1deg)}
+.isle .medals .star{transition:transform .3s var(--spring)}
+.isle:hover .medals .star{transform:translateY(-3px) rotate(12deg)}
+.title h1{animation:titleFloat 6s ease-in-out infinite}
+@keyframes titleFloat{0%,100%{transform:rotate(-3deg) translateY(0)}50%{transform:rotate(-2.4deg) translateY(-6px)}}
+h1 i{animation:twinkle 2.4s ease-in-out infinite}
+h1 i:last-child{animation-delay:-1.2s}
+@keyframes twinkle{0%,100%{opacity:.55;scale:.8}50%{opacity:1;scale:1.18}}
+.trail path{animation:march 1.6s linear infinite}
+@keyframes march{to{stroke-dashoffset:-22}}
+#welcome{animation:welcomeIn .7s var(--ease) both}
+@keyframes welcomeIn{from{opacity:0;transform:translateY(10px)}}
+nav .pill,header .pill{transition:transform .2s var(--spring),filter .2s}
+nav .pill:hover .prop,nav .pill:hover svg{animation:wiggle .5s ease-in-out}
+@keyframes wiggle{25%{rotate:-7deg}75%{rotate:7deg}}
+/* dialog & content transitions */
+dialog[open]{animation:dialogIn .34s var(--spring)}
+@keyframes dialogIn{from{opacity:0;transform:translateY(26px) scale(.94)}}
+.content.enter>*{animation:riseIn .42s var(--ease) both}
+.content.enter>*:nth-child(2){animation-delay:.04s}.content.enter>*:nth-child(3){animation-delay:.08s}
+.content.enter>*:nth-child(4){animation-delay:.12s}.content.enter>*:nth-child(5){animation-delay:.16s}
+.content.enter>*:nth-child(n+6){animation-delay:.2s}
+@keyframes riseIn{from{opacity:0;transform:translateY(14px)}}
+.cap{margin-left:54px}.close{width:44px;height:44px;transition:transform .2s var(--spring),background .2s}
+.close:hover{transform:rotate(90deg);background:#ffd9d2}
+/* progress dots + streak */
+.dots{display:flex;gap:7px;justify-content:center;margin:2px 0 12px;direction:ltr}
+.dots i{width:13px;height:13px;border-radius:50%;background:#d7e9f5;border:2px solid #b9d6ea;transition:all .35s var(--spring)}
+.dots i.done{background:linear-gradient(#ffe259,#ffa600);border-color:#e07f00;transform:scale(1.15)}
+.dots i.miss{background:#ffd9c4;border-color:#f19059}
+.dots i.now{border-color:#0b62d0;transform:scale(1.3);box-shadow:0 0 0 4px #0b62d022}
+.streak{display:inline-flex;align-items:center;gap:4px;background:linear-gradient(#fff0d6,#ffe0ae);color:#9a4b00;border:2px solid #ffc46b;border-radius:50px;padding:2px 11px;font-size:15px;font-weight:900;animation:streakPop .45s var(--spring)}
+@keyframes streakPop{0%{transform:scale(.6) rotate(-6deg)}60%{transform:scale(1.18) rotate(3deg)}}
+.meter{position:relative;overflow:visible}
+.meter div{transition:width .55s var(--ease);background:linear-gradient(90deg,#41dcae,#0db590,#41dcae);background-size:200% 100%;animation:shimmer 2.2s linear infinite}
+@keyframes shimmer{to{background-position:-200% 0}}
+/* choices */
+.choice{position:relative;transition:transform .18s var(--spring),border-color .18s,background .18s;animation:choiceIn .4s var(--spring) both}
+.grid .choice:nth-child(2){animation-delay:.06s}.grid .choice:nth-child(3){animation-delay:.12s}.grid .choice:nth-child(4){animation-delay:.18s}
+@keyframes choiceIn{from{opacity:0;transform:translateY(16px) scale(.92)}}
+.choice:hover:not(:disabled){transform:translateY(-4px) scale(1.02)}
+.choice.correct{animation:correctPop .55s var(--spring)}
+.choice.correct:after{content:'✓';position:absolute;top:-13px;inset-inline-end:-9px;width:30px;height:30px;display:grid;place-items:center;background:#0db590;color:#fff;border:3px solid #fff;border-radius:50%;font-size:17px;font-weight:900;box-shadow:0 3px 8px #04584455;animation:badgePop .5s var(--spring) .12s both}
+.choice.wrong:after{content:'✕';position:absolute;top:-13px;inset-inline-end:-9px;width:30px;height:30px;display:grid;place-items:center;background:#f0732f;color:#fff;border:3px solid #fff;border-radius:50%;font-size:15px;font-weight:900;box-shadow:0 3px 8px #813c1c55;animation:badgePop .5s var(--spring) both}
+@keyframes badgePop{from{transform:scale(0) rotate(-40deg)}}
+@keyframes correctPop{35%{transform:scale(1.07)}65%{transform:scale(.98)}}
+.shake{animation:shakeX .45s ease-in-out!important}
+@keyframes shakeX{18%{transform:translateX(-8px)}38%{transform:translateX(7px)}58%{transform:translateX(-5px)}78%{transform:translateX(3px)}}
+/* feedback + mascot */
+.feedback{position:relative;overflow:visible}
+.feedback.ok{animation:feedbackIn .45s var(--spring)}
+.feedback.bad{animation:feedbackIn .4s var(--ease)}
+@keyframes feedbackIn{from{opacity:0;transform:translateY(16px) scale(.97)}}
+.feedback .mascot{position:absolute;top:-34px;inset-inline-end:8px;width:62px;filter:drop-shadow(0 4px 5px #003d7740);animation:mascotBounce .7s var(--spring) both;pointer-events:none}
+.feedback.bad .mascot{animation:mascotTilt .6s ease-in-out both}
+@keyframes mascotBounce{0%{transform:translateY(16px) scale(.7);opacity:0}60%{transform:translateY(-7px) scale(1.06)}100%{transform:none;opacity:1}}
+@keyframes mascotTilt{0%{transform:rotate(0);opacity:0}40%{transform:rotate(-9deg);opacity:1}100%{transform:rotate(-4deg)}}
+.feedback strong{font-size:21px}
+.hint{animation:feedbackIn .4s var(--ease)}
+/* keypad */
+.keys button{min-height:52px;border-radius:14px;transition:transform .12s var(--spring),background .12s}
+.keys button:active{transform:scale(.9);background:#cfeaff}
+#answer{transition:transform .15s var(--spring),border-color .15s}
+#answer.pop{transform:scale(1.06);border-color:#0db590}
+.inputrow{margin-top:20px}
+/* buttons & levels */
+.btn{position:relative;overflow:hidden;transition:transform .18s var(--spring),filter .18s}
+.btn:after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,#ffffff55 50%,transparent 65%);transform:translateX(120%);transition:transform .6s ease}
+.btn:hover:after{transform:translateX(-120%)}
+.btn:hover{transform:translateY(-3px)}
+.level{transition:transform .22s var(--spring),border-color .2s,box-shadow .2s}
+.level:hover{transform:translateX(-5px);box-shadow:0 6px #d1e8f4}
+.level .lnum{transition:transform .25s var(--spring)}
+.level:hover .lnum{transform:rotate(-8deg) scale(1.12)}
+/* summary celebration */
+.score{animation:scorePop .7s var(--spring) both;display:inline-block}
+@keyframes scorePop{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.18)}}
+.starrow{display:flex;gap:8px;justify-content:center;margin:8px 0 2px;direction:ltr}
+.starrow .star{width:46px;height:46px;animation:starEarn .65s var(--spring) both}
+.starrow .star:nth-child(2){animation-delay:.16s}.starrow .star:nth-child(3){animation-delay:.32s}
+@keyframes starEarn{0%{transform:scale(0) rotate(-120deg);opacity:0}70%{transform:scale(1.3) rotate(14deg);opacity:1}}
+.content>.prop,.content>.land{animation:heroBob 3.4s ease-in-out infinite}
+@keyframes heroBob{50%{transform:translateY(-6px) rotate(-1.5deg)}}
+/* star burst on correct */
+.burst{position:fixed;inset:0;pointer-events:none;z-index:20;overflow:hidden}
+.burst i{position:absolute;width:16px;height:16px;background:linear-gradient(#fff596,#ffa600);clip-path:polygon(50% 1%,66% 31%,100% 36%,75% 61%,81% 97%,50% 80%,19% 97%,25% 61%,0 36%,34% 31%);animation:burstFly .85s var(--ease) forwards}
+@keyframes burstFly{to{transform:translate(var(--dx),var(--dy)) rotate(320deg) scale(.3);opacity:0}}
+@media(max-width:560px){.keys button{min-height:50px}.feedback .mascot{width:52px;top:-28px}.starrow .star{width:40px;height:40px}}
+@media(prefers-reduced-motion:reduce){.isle .land,.title h1,h1 i,.trail path,.meter div,.content>.prop,.content>.land{animation:none!important}}
 </style>
 </head>
 <body>
@@ -449,6 +548,80 @@ function report(){
  let r=s.records[j];return '<details class="item"><summary class="'+(r.right?'positive':'negative')+'">'+(j+1)+'. '+q.title+' · '+(r.right?'נכון':'לחיזוק')+'</summary><p>'+fmt(q.text)+'</p>'+q.pic+formula(q)+'<p>ענית '+value(r.input)+' · התשובה הנכונה היא '+value(q.ans)+' '+q.unit+'</p>'+fmt(q.how)+'</details>'
  }).join('')+actions(btn('בואי נתרגל','home()')))
 }
+
+/* ===== UX/animation layer: wraps existing functions, logic & storage untouched ===== */
+(function(){
+const praise=['כל הכבוד, מאיה!','מעולה, מאיה!','בדיוק! אלופה!','יש! תפסת את זה!','וואו, מהירה ומדויקת!'];
+let praiseAt=0;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function burst(x,y){
+ if(reduced)return;
+ const box=document.createElement('div');box.className='burst';box.setAttribute('aria-hidden','true');
+ for(let i=0;i<16;i++){const s=document.createElement('i');const a=Math.random()*Math.PI*2,d=70+Math.random()*130;
+  s.style.left=x+'px';s.style.top=y+'px';s.style.setProperty('--dx',Math.cos(a)*d+'px');s.style.setProperty('--dy',(Math.sin(a)*d-50)+'px');
+  s.style.animationDelay=(Math.random()*.12)+'s';box.append(s)}
+ document.body.append(box);setTimeout(()=>box.remove(),1150);
+}
+function streakOf(){
+ if(!session||key==='exam')return 0;let n=0;
+ for(let j=session.at-1;j>=0;j--){const r=session.records[j];if(r&&r.first)n++;else break}
+ if(session.done&&session.records[session.at]&&session.records[session.at].first)n++;
+ return n;
+}
+function decorate(){
+ const content=panel.querySelector('.content');if(!content)return;
+ content.classList.remove('enter');void content.offsetWidth;content.classList.add('enter');
+ /* progress dots + streak inside question screens */
+ const meter=content.querySelector('.meter');
+ if(meter&&session&&session.qs){
+  const dots=document.createElement('div');dots.className='dots';dots.setAttribute('aria-hidden','true');
+  dots.innerHTML=session.qs.map((q,j)=>{const r=session.records[j];
+   return '<i class="'+(j===session.at&&!session.done?'now':r?(r.first||r.right?'done':'miss'):'')+'"></i>'}).join('');
+  meter.after(dots);
+  const st=streakOf();
+  if(st>=2){const cap=content.querySelector('.cap');if(cap){const el=document.createElement('span');
+   el.className='streak';el.textContent='🔥 רצף של '+st;cap.append(el)}}
+ }
+ /* mascot + rotating praise in feedback */
+ const fb=content.querySelector('.feedback');
+ if(fb&&!fb.querySelector('.mascot')){const m=document.createElement('i');m.className='prop face mascot';m.setAttribute('aria-hidden','true');fb.prepend(m)}
+ const strong=fb&&fb.querySelector('strong');
+ if(strong&&fb.classList.contains('ok')&&session&&session.records[session.at]&&session.records[session.at].first)
+  strong.textContent=praise[praiseAt++%praise.length];
+ /* star row + count-up on summary / exam report */
+ const score=content.querySelector('.score');
+ if(score&&session&&session.qs&&key!=='exam'&&!/100/.test(score.textContent)){
+  const n=session.records.filter(r=>r&&r.first).length,total=session.qs.length;
+  const row=document.createElement('div');row.className='starrow';row.setAttribute('aria-hidden','true');
+  row.innerHTML=[0,1,2].map(i=>star(i<Math.round(n/total*3))).join('');score.after(row);
+ }
+ if(score&&!reduced){
+  const m=score.textContent.match(/(\d+)\s*\/\s*(\d+)/);
+  if(m){const target=+m[1],den=m[2],t0=performance.now();
+   const tick=t=>{const p=Math.min(1,(t-t0)/750);score.textContent=Math.round(target*(1-Math.pow(1-p,3)))+' / '+den;
+    if(p<1&&score.isConnected)requestAnimationFrame(tick)};
+   requestAnimationFrame(tick)}
+ }
+}
+const _show=show;show=function(html,cls){_show(html,cls);decorate()};
+const _finish=finishQuestion;
+finishQuestion=function(right){
+ _finish(right);
+ if(right){const c=panel.querySelector('.choice.correct')||panel.querySelector('.feedback');
+  if(c){const r=c.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2)}}
+};
+const _submit=submitAnswer;
+submitAnswer=function(){
+ const before=session&&session.miss;
+ _submit();
+ if(session&&session.miss&&!before){const fb=panel.querySelector('.feedback.bad');if(fb)fb.classList.add('shake');
+  const wrong=panel.querySelector('.choice.wrong');if(wrong)wrong.classList.add('shake')}
+};
+const _type=typeKey;
+typeKey=function(ch){_type(ch);const a=$('answer');if(a){a.classList.remove('pop');void a.offsetWidth;a.classList.add('pop')}};
+const _home=home;
+home=function(){_home();const w=$('welcome');if(w){w.style.animation='none';void w.offsetWidth;w.style.animation=''}};
+})();
 refresh();
 </script>
 </body></html>
